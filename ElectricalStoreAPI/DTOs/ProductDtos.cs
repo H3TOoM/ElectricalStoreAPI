@@ -8,7 +8,6 @@ namespace ElectricalStoreAPI.DTOs
         public string Description { get; set; }
         public decimal Price { get; set; }
         public decimal? DiscountPrice { get; set; }
-        public string SKU { get; set; }
         public string Brand { get; set; }
         public string Model { get; set; }
         public int StockQuantity { get; set; }
@@ -40,9 +39,7 @@ namespace ElectricalStoreAPI.DTOs
         [Range(0, double.MaxValue)]
         public decimal? DiscountPrice { get; set; }
 
-        [StringLength(50)]
-        public string SKU { get; set; }
-
+        
         [StringLength(100)]
         public string Brand { get; set; }
 
@@ -84,8 +81,6 @@ namespace ElectricalStoreAPI.DTOs
         [Range(0, double.MaxValue)]
         public decimal? DiscountPrice { get; set; }
 
-        [StringLength(50)]
-        public string SKU { get; set; }
 
         [StringLength(100)]
         public string Brand { get; set; }

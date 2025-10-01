@@ -26,9 +26,7 @@ namespace ElectricalStoreAPI.Data.Models
         [Range(0, double.MaxValue)]
         public decimal? DiscountPrice { get; set; }
 
-        [StringLength(50)]
-        public string SKU { get; set; }
-
+        
         [StringLength(100)]
         public string Brand { get; set; }
 
@@ -44,11 +42,8 @@ namespace ElectricalStoreAPI.Data.Models
         [StringLength(255)]
         public string ImageUrl { get; set; }
 
-        [Range(0, 5)]
-        public double? AverageRating { get; set; }
-
-        [Range(0, int.MaxValue)]
-        public int ReviewCount { get; set; } = 0;
+        
+        
 
         // Foreign key
         public int CategoryId { get; set; }

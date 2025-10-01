@@ -169,36 +169,12 @@ namespace ElectricalStoreAPI.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("datetime2");
-
-                    b.Property<string>("Description")
-                        .IsRequired()
-                        .HasMaxLength(500)
-                        .HasColumnType("nvarchar(500)");
-
-                    b.Property<string>("ImageUrl")
-                        .IsRequired()
-                        .HasMaxLength(255)
-                        .HasColumnType("nvarchar(255)");
-
-                    b.Property<bool>("IsActive")
-                        .HasColumnType("bit");
-
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
 
-                    b.Property<int?>("ParentCategoryId")
-                        .HasColumnType("int");
-
-                    b.Property<DateTime?>("UpdatedAt")
-                        .HasColumnType("datetime2");
-
                     b.HasKey("Id");
-
-                    b.HasIndex("ParentCategoryId");
 
                     b.ToTable("Categories");
                 });
@@ -543,15 +519,6 @@ namespace ElectricalStoreAPI.Migrations
                     b.Navigation("Product");
                 });
 
-            modelBuilder.Entity("ElectricalStoreAPI.Data.Models.Category", b =>
-                {
-                    b.HasOne("ElectricalStoreAPI.Data.Models.Category", "ParentCategory")
-                        .WithMany("SubCategories")
-                        .HasForeignKey("ParentCategoryId");
-
-                    b.Navigation("ParentCategory");
-                });
-
             modelBuilder.Entity("ElectricalStoreAPI.Data.Models.Notification", b =>
                 {
                     b.HasOne("ElectricalStoreAPI.Data.Models.User", "User")
@@ -608,7 +575,7 @@ namespace ElectricalStoreAPI.Migrations
             modelBuilder.Entity("ElectricalStoreAPI.Data.Models.Product", b =>
                 {
                     b.HasOne("ElectricalStoreAPI.Data.Models.Category", "Category")
-                        .WithMany("Products")
+                        .WithMany()
                         .HasForeignKey("CategoryId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -619,13 +586,6 @@ namespace ElectricalStoreAPI.Migrations
             modelBuilder.Entity("ElectricalStoreAPI.Data.Models.Cart", b =>
                 {
                     b.Navigation("CartItems");
-                });
-
-            modelBuilder.Entity("ElectricalStoreAPI.Data.Models.Category", b =>
-                {
-                    b.Navigation("Products");
-
-                    b.Navigation("SubCategories");
                 });
 
             modelBuilder.Entity("ElectricalStoreAPI.Data.Models.Order", b =>
